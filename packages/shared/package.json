@@ -16,6 +16,7 @@
     "astro": "*"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource/lato": "^5.3.0",
     "@fontsource/sulphur-point": "^5.3.0"
   }

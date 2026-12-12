@@ -10,14 +10,20 @@ interface Props {
   /** Optional image shown behind the whole section. */
   background?: string | null;
   body?: string | null;
+  /** Bold look: facts strip above the text, e.g. [{ value: '30', label: 'years in the wine trade' }]. */
+  stats?: { value: string; label: string }[];
+  /** Bold look: show this many paragraphs, put the rest behind a Read more toggle. */
+  collapseAfter?: number | null;
 }
 
-const { id = 'about', heading, personName, personTitle, photo, photoCaption, background, body } =
+const { id = 'about', heading, personName, personTitle, photo, photoCaption, background, body, stats = [], collapseAfter = null } =
   Astro.props;
 const paragraphs = (body ?? '')
   .split(/\n\s*\n/)
   .map((p) => p.trim())
   .filter(Boolean);
+const shown = collapseAfter ? paragraphs.slice(0, collapseAfter) : paragraphs;
+const hidden = collapseAfter ? paragraphs.slice(collapseAfter) : [];
 ---
 
 <section
@@ -27,10 +33,22 @@ const paragraphs = (body ?? '')
 >
   <div class="wrap">
     <h2>{heading}</h2>
+    {
+      stats.length > 0 && (
+        <ul class="facts" data-reveal>
+          {stats.map((f) => (
+            <li>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
     <div class:list={['about-layout', { 'has-photo': Boolean(photo) }]}>
       {
         photo && (
-          <figure class="about-figure">
+          <figure class="about-figure" data-reveal>
             <img src={photo} alt={photoCaption ?? personName ?? heading} />
             {photoCaption && <figcaption>{photoCaption}</figcaption>}
             {(personName || personTitle) && (
@@ -51,7 +69,18 @@ const paragraphs = (body ?? '')
             {personTitle}
           </p>
         )}
-        {paragraphs.map((p) => <p>{p}</p>)}
+        {shown.map((p, i) => <p data-reveal={i === 0 ? '' : undefined} class:list={{ lead: i === 0 && Boolean(collapseAfter) }}>{p}</p>)}
+        {
+          hidden.length > 0 && (
+            <details class="read-more">
+              <summary>
+                <span class="more">Read more</span>
+                <span class="less">Show less</span>
+              </summary>
+              {hidden.map((p) => <p>{p}</p>)}
+            </details>
+          )
+        }
       </div>
     </div>
   </div>

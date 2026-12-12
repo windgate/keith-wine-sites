@@ -5,6 +5,9 @@ import '@fontsource/sulphur-point/700.css';
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/400-italic.css';
 import '@fontsource/lato/700.css';
+// Display serif for the 'bold' look (headings, wine names, pull quotes).
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
 import '../styles/base.css';
 
 interface Props {
@@ -19,6 +22,12 @@ interface Props {
    * favicon-192x192.png and apple-touch-icon.png.
    */
   favicon?: 'svg' | 'png';
+  /**
+   * 'classic' = the original look. 'bold' = serif headings, bigger type,
+   * tinted wine cards, quote bands and scroll animations (styles in base.css
+   * under .v-bold).
+   */
+  variant?: 'classic' | 'bold';
   /** Brand colors for this site. */
   theme: {
     accent: string;
@@ -35,6 +44,7 @@ const {
   shareImage = null,
   siteName = '',
   favicon = 'svg',
+  variant = 'classic',
   theme,
 } = Astro.props;
 
@@ -83,12 +93,30 @@ const vars = [
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body>
+  <body class:list={[{ 'v-bold': variant === 'bold' }]}>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot name="nav" />
     <main id="main">
       <slot />
     </main>
     <slot name="footer" />
+    {
+      variant === 'bold' && (
+        <script is:inline>
+          {`(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('reveal-on');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();`}
+        </script>
+      )
+    }
   </body>
 </html>

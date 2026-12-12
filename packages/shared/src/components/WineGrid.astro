@@ -12,13 +12,32 @@ interface Props {
   /** Optional line-art image shown behind the whole section. */
   background?: string | null;
   wines: Wine[];
+  /** Bold look: serif names with the region underneath, tinted cards, staggered reveal. */
+  bold?: boolean;
 }
 
-const { id = 'wines', heading, intro, background, wines } = Astro.props;
+const { id = 'wines', heading, intro, background, wines, bold = false } = Astro.props;
 const introParagraphs = (intro ?? '')
   .split(/\n\s*\n/)
   .map((p) => p.trim())
   .filter(Boolean);
+// "Inti Cava Brut, Requena, Spain" -> title "Inti Cava Brut", detail "Requena, Spain".
+const split = (name: string) => {
+  const i = name.indexOf(',');
+  return i === -1
+    ? { title: name, detail: '' }
+    : { title: name.slice(0, i).trim(), detail: name.slice(i + 1).trim() };
+};
+// Card tint follows the style of wine, picked from words in its name.
+const tintFor = (name: string) => {
+  const n = name.toLowerCase();
+  if (/ros[eé]/.test(n)) return '#f6d9d6';
+  if (/cava|prosecco|brut|sparkling|champagne/.test(n)) return '#f1e6bd';
+  if (/saperavi|qvevri/.test(n)) return '#e4c9d0';
+  if (/malbec|monastrell|primitivo|nero|cabernet|red/.test(n)) return '#ead3cf';
+  if (/chardonnay|white|blanc|albari|verdejo/.test(n)) return '#eee9c8';
+  return '#efe4d6';
+};
 ---
 
 <section
@@ -35,14 +54,28 @@ const introParagraphs = (intro ?? '')
         </div>
       )
     }
-    <ul class="wine-grid">
+    <ul class:list={['wine-grid', { 'wine-grid-bold': bold }]}>
       {
-        wines.map((wine) => (
-          <li class="wine-card">
-            {wine.image && <img src={wine.image} alt="" loading="lazy" />}
-            <h3>{wine.name}</h3>
-          </li>
-        ))
+        wines.map((wine, i) => {
+          const { title, detail } = split(wine.name);
+          return (
+            <li
+              class="wine-card"
+              data-reveal={bold ? '' : undefined}
+              style={bold ? `--tint:${tintFor(wine.name)};--i:${i}` : undefined}
+            >
+              {wine.image && <img src={wine.image} alt="" loading="lazy" />}
+              {bold ? (
+                <h3>
+                  <span class="wine-title">{title}</span>
+                  {detail && <span class="wine-detail">{detail}</span>}
+                </h3>
+              ) : (
+                <h3>{wine.name}</h3>
+              )}
+            </li>
+          );
+        })
       }
     </ul>
   </div>

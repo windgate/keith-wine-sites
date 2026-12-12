@@ -45,4 +45,25 @@ const { brandName, logo, links } = Astro.props;
     setHeight();
     new ResizeObserver(setHeight).observe(nav);
   }
+
+  // Mark the link for the section on screen (used by the bold look's styles).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-nav ul a[href^="#"]')];
+  const targets = links
+    .map((a) => ({ a, el: document.querySelector(a.getAttribute('href') ?? '') }))
+    .filter((t): t is { a: HTMLAnchorElement; el: Element } => Boolean(t.el));
+  if (targets.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          const t = targets.find((x) => x.el === e.target);
+          if (t && e.isIntersecting) {
+            links.forEach((l) => l.removeAttribute('aria-current'));
+            t.a.setAttribute('aria-current', 'true');
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    );
+    targets.forEach((t) => io.observe(t.el));
+  }
 </script>

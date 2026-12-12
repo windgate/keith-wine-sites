@@ -19,6 +19,8 @@ interface Props {
   quoteAuthor?: string | null;
   /** Netlify form name. Keep it different on each site. */
   formName: string;
+  /** 'band' = quote on a full-width colored band above this section. */
+  quoteStyle?: 'inline' | 'band';
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   quote,
   quoteAuthor,
   formName,
+  quoteStyle = 'inline',
 } = Astro.props;
 
 // Phone numbers and email addresses are stored scrambled (base64) in the page
@@ -40,6 +43,16 @@ const enc = (value: string) => Buffer.from(value, 'utf8').toString('base64');
 const telHref = (value: string) => `tel:+${value.replace(/\D/g, '')}`;
 ---
 
+{
+  quote && quoteStyle === 'band' && (
+    <aside class="quote-band" data-reveal>
+      <blockquote>
+        <p>{quote}</p>
+        {quoteAuthor && <cite>{quoteAuthor}</cite>}
+      </blockquote>
+    </aside>
+  )
+}
 <section class="section" id={id}>
   <div class="wrap">
     <h2>{heading}</h2>
@@ -80,7 +93,7 @@ const telHref = (value: string) => `tel:+${value.replace(/\D/g, '')}`;
         {showEmail && <p data-protect="mail" data-v={enc(office.email)} />}
         <noscript><p>Please use the contact form to reach us.</p></noscript>
         {
-          quote && (
+          quote && quoteStyle === 'inline' && (
             <blockquote class="pullquote" style="text-align:left;margin-left:0">
               <p>{quote}</p>
               {quoteAuthor && <cite>{quoteAuthor}</cite>}

@@ -47,9 +47,16 @@ const brandName = site.brandName || 'Daqopa Brands';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '#about' },
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Wines', href: '#portfolio' },
   { label: 'Allies', href: '#allies' },
   { label: 'Contact', href: '#contact' },
+];
+// Facts strip above the About text. These come from the About copy itself.
+const aboutStats = [
+  { value: '30', label: 'years in the trade by 2007' },
+  { value: '2007', label: 'Daqopa founded' },
+  { value: '7', label: 'countries of origin' },
+  { value: 'Dozens', label: 'of labels imported' },
 ];
 ---
 
@@ -59,6 +66,7 @@ const navLinks = [
   shareImage={site.shareImage}
   siteName={brandName}
   favicon="png"
+  variant="bold"
   theme={{ accent: '#7a1f33', accentDark: '#4a1220' }}
 >
   <Nav slot="nav" brandName={brandName} logo={site.logo} links={navLinks} />
@@ -78,6 +86,8 @@ const navLinks = [
     photoCaption={about.photoCaption}
     background={about.background}
     body={about.body}
+    stats={aboutStats}
+    collapseAfter={2}
   />
   <WineGrid
     id="portfolio"
@@ -85,12 +95,14 @@ const navLinks = [
     intro={wineSection.intro}
     background={wineSection.background}
     wines={wines}
+    bold
   />
   <Allies
     heading={alliesSection?.heading}
     allies={allies}
     quote={alliesSection?.quote}
     quoteAuthor={alliesSection?.quoteAuthor}
+    quoteStyle="band"
   />
   <Contact
     heading={contactSection.heading}
@@ -99,6 +111,7 @@ const navLinks = [
     people={contactSection.people}
     quote={contactSection.quote}
     quoteAuthor={contactSection.quoteAuthor}
+    quoteStyle="band"
     formName="daqopa-contact"
   />
 

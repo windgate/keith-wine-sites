@@ -808,8 +808,8 @@ address {
 
 @media (min-width: 48rem) {
   .v-bold .about-layout.has-photo {
-    grid-template-columns: 21rem 1fr;
-    gap: 3rem;
+    grid-template-columns: 12.6rem 1fr; /* 60% of the previous 21rem */
+    gap: 2.5rem;
   }
 
   /* The photo stays in view while the text scrolls past. */
@@ -819,12 +819,19 @@ address {
   }
 
   .v-bold .about-layout img {
-    box-shadow: 0.75rem 0.75rem 0 var(--accent);
+    box-shadow: 0.5rem 0.5rem 0 var(--accent);
   }
 }
 
 .v-bold .about-layout img {
   border-radius: 0.35rem;
+}
+
+/* Phones: the photo is 60% of the column width instead of full width. */
+@media (max-width: 47.99rem) {
+  .v-bold .about-figure {
+    width: 60%;
+  }
 }
 
 .v-bold .lead {

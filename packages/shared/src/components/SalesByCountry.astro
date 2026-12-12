@@ -27,9 +27,9 @@ const format = new Intl.NumberFormat('en-US');
     <h2>{heading}</h2>
     {
       withFigures.length > 0 ? (
-        <ul class="stats">
-          {withFigures.map((r) => (
-            <li>
+        <ul class="stats" data-reveal>
+          {withFigures.map((r, i) => (
+            <li style={`--n:${i}`}>
               <span>{r.country}</span>
               <span class="bar" aria-hidden="true">
                 <span style={`width:${Math.round(((r.bottles as number) / max) * 100)}%`} />

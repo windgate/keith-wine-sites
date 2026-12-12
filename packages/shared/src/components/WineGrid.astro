@@ -29,14 +29,16 @@ const split = (name: string) => {
     : { title: name.slice(0, i).trim(), detail: name.slice(i + 1).trim() };
 };
 // Card tint follows the style of wine, picked from words in its name.
-const tintFor = (name: string) => {
+// Wines that match none of those words take turns on a few soft colors.
+const fallback = ['#ead9c4', '#dfe5dc', '#e9d6df', '#efe0cf'];
+const tintFor = (name: string, i: number) => {
   const n = name.toLowerCase();
   if (/ros[eé]/.test(n)) return '#f6d9d6';
   if (/cava|prosecco|brut|sparkling|champagne/.test(n)) return '#f1e6bd';
   if (/saperavi|qvevri/.test(n)) return '#e4c9d0';
   if (/malbec|monastrell|primitivo|nero|cabernet|red/.test(n)) return '#ead3cf';
   if (/chardonnay|white|blanc|albari|verdejo/.test(n)) return '#eee9c8';
-  return '#efe4d6';
+  return fallback[i % fallback.length];
 };
 ---
 
@@ -62,7 +64,7 @@ const tintFor = (name: string) => {
             <li
               class="wine-card"
               data-reveal={bold ? '' : undefined}
-              style={bold ? `--tint:${tintFor(wine.name)};--i:${i}` : undefined}
+              style={bold ? `--tint:${tintFor(wine.name, i)};--i:${i}` : undefined}
             >
               {wine.image && <img src={wine.image} alt="" loading="lazy" />}
               {bold ? (

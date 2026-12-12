@@ -14,9 +14,13 @@ interface Props {
   stats?: { value: string; label: string }[];
   /** Bold look: show this many paragraphs, put the rest behind a Read more toggle. */
   collapseAfter?: number | null;
+  /** Bold look: width of the photo column on wide screens (default 21rem). */
+  photoWidth?: string;
+  /** Bold look: width of the photo on phones (default 100%). */
+  photoWidthMobile?: string;
 }
 
-const { id = 'about', heading, personName, personTitle, photo, photoCaption, background, body, stats = [], collapseAfter = null } =
+const { id = 'about', heading, personName, personTitle, photo, photoCaption, background, body, stats = [], collapseAfter = null, photoWidth, photoWidthMobile } =
   Astro.props;
 const paragraphs = (body ?? '')
   .split(/\n\s*\n/)
@@ -24,6 +28,10 @@ const paragraphs = (body ?? '')
   .filter(Boolean);
 const shown = collapseAfter ? paragraphs.slice(0, collapseAfter) : paragraphs;
 const hidden = collapseAfter ? paragraphs.slice(collapseAfter) : [];
+const layoutStyle =
+  [photoWidth && `--about-photo-w:${photoWidth}`, photoWidthMobile && `--about-photo-w-m:${photoWidthMobile}`]
+    .filter(Boolean)
+    .join(';') || undefined;
 ---
 
 <section
@@ -45,7 +53,7 @@ const hidden = collapseAfter ? paragraphs.slice(collapseAfter) : [];
         </ul>
       )
     }
-    <div class:list={['about-layout', { 'has-photo': Boolean(photo) }]}>
+    <div class:list={['about-layout', { 'has-photo': Boolean(photo) }]} style={layoutStyle}>
       {
         photo && (
           <figure class="about-figure" data-reveal>

@@ -52,6 +52,13 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
+// Facts strip above the About text. These come from the About copy itself.
+const aboutStats = [
+  { value: '2015', label: 'Elevens founded' },
+  { value: '8', label: 'countries of origin' },
+  { value: '50,000+', label: 'cases a year, on average' },
+  { value: '$2M+', label: 'in annual sales' },
+];
 ---
 
 <BaseLayout
@@ -60,6 +67,7 @@ const navLinks = [
   shareImage={site.shareImage}
   siteName={brandName}
   favicon="png"
+  variant="bold"
   theme={{ accent: '#1d4f6b', accentDark: '#12303f' }}
 >
   <Nav slot="nav" brandName={brandName} logo={site.logo} links={navLinks} />
@@ -78,6 +86,8 @@ const navLinks = [
     photo={about.photo}
     photoCaption={about.photoCaption}
     body={about.body}
+    stats={aboutStats}
+    collapseAfter={2}
   />
   {sales && (
     <SalesByCountry
@@ -92,8 +102,9 @@ const navLinks = [
     allies={allies}
     quote={alliesSection?.quote}
     quoteAuthor={alliesSection?.quoteAuthor}
+    quoteStyle="band"
   />
-  <WineGrid heading={wineSection.heading} intro={wineSection.intro} wines={wines} />
+  <WineGrid heading={wineSection.heading} intro={wineSection.intro} wines={wines} bold />
   <Contact
     heading={contactSection.heading}
     intro={contactSection.intro}

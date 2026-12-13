@@ -111,14 +111,6 @@ p {
   color: #fff;
 }
 
-.section.has-photo .stats .bar {
-  background: rgb(0 0 0 / 0.38);
-}
-
-.section.has-photo .stats .bar span {
-  background: #fff;
-}
-
 /* Line art on a white background (the wines section). "multiply" turns the
    white into the page color, so no box shows around the picture. */
 .section.has-art {
@@ -452,39 +444,46 @@ p {
   content: '\2014\00a0';
 }
 
-/* Sales by country */
-.stats {
+/* Sales by country: the country name with its bottle count underneath. */
+.country-stats {
   list-style: none;
   padding: 0;
   margin: 1.5rem 0 0;
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 1.25rem;
 }
 
-.stats li {
-  display: grid;
-  grid-template-columns: 8.5rem 1fr 6rem;
-  gap: 0.75rem;
-  align-items: center;
-  font-size: 0.95rem;
+@media (min-width: 48rem) {
+  .country-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.5rem;
+  }
 }
 
-.stats .bar {
-  background: var(--rule);
-  height: 0.9rem;
-  border-radius: 0.2rem;
-  overflow: hidden;
+.country-stats li {
+  border-top: 2px solid currentColor;
+  padding-top: 0.6rem;
 }
 
-.stats .bar span {
+.country-stats .country {
   display: block;
-  height: 100%;
-  background: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-.stats .value {
-  text-align: right;
+.country-stats .value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
+}
+
+.section.has-photo .country-stats {
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
 }
 
 .country-list {
@@ -630,6 +629,7 @@ address {
   color: var(--accent-dark);
   margin-bottom: 1.25rem;
   max-width: 22ch;
+  text-wrap: balance;
 }
 
 /* A small vine-and-grapes flourish above each section heading. */
@@ -808,7 +808,7 @@ address {
 
 @media (min-width: 48rem) {
   .v-bold .about-layout.has-photo {
-    grid-template-columns: 12.6rem 1fr; /* 60% of the previous 21rem */
+    grid-template-columns: var(--about-photo-w, 21rem) 1fr;
     gap: 2.5rem;
   }
 
@@ -827,10 +827,10 @@ address {
   border-radius: 0.35rem;
 }
 
-/* Phones: the photo is 60% of the column width instead of full width. */
+/* Phones: photo width comes from --about-photo-w-m (default full width). */
 @media (max-width: 47.99rem) {
   .v-bold .about-figure {
-    width: 60%;
+    width: var(--about-photo-w-m, 100%);
   }
 }
 
@@ -1054,6 +1054,7 @@ address {
   font-size: clamp(1.4rem, 3.1vw, 2.35rem);
   line-height: 1.3;
   margin: 0;
+  text-wrap: balance;
 }
 
 .v-bold .quote-band cite {
@@ -1134,5 +1135,43 @@ address {
 
   .v-bold .site-nav li:last-child a {
     padding: 0.3rem 0.8rem;
+  }
+}
+
+/* --- Sales by country (numbers count up when scrolled into view) ---------- */
+
+.v-bold .country-stats li {
+  border-top-width: 3px;
+  padding-top: 0.75rem;
+}
+
+.v-bold .country-stats .country {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+}
+
+.v-bold .country-stats .value {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+}
+
+/* The flourish is white over a dark photo section. */
+.v-bold .section.has-photo h2::before {
+  background: #fff;
+}
+
+/* Title at the left: the darkening sits behind the title side instead. */
+.v-bold .hero.hero-left figure::after {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.5), transparent 55%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.2), transparent 30%, transparent 75%, rgb(0 0 0 / 0.25));
+}
+
+@media (max-width: 47.99rem) {
+  .v-bold .hero.hero-left figure::after {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 55%);
   }
 }

@@ -28,6 +28,8 @@ interface Props {
    * under .v-bold).
    */
   variant?: 'classic' | 'bold';
+  /** Bold look: set the big hero title in the sans serif heading font (to match a sans-serif logo). */
+  heroTitle?: 'serif' | 'sans';
   /** Brand colors for this site. */
   theme: {
     accent: string;
@@ -45,6 +47,7 @@ const {
   siteName = '',
   favicon = 'svg',
   variant = 'classic',
+  heroTitle = 'serif',
   theme,
 } = Astro.props;
 
@@ -93,7 +96,7 @@ const vars = [
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class:list={[{ 'v-bold': variant === 'bold' }]}>
+  <body class:list={[{ 'v-bold': variant === 'bold', 'hero-sans': heroTitle === 'sans' }]}>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot name="nav" />
     <main id="main">

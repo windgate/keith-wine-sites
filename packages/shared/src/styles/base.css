@@ -444,46 +444,39 @@ p {
   content: '\2014\00a0';
 }
 
-/* Sales by country: the country name with its bottle count underneath. */
+/* Sales by country, as on the original site: one centered column, a big
+   number with the country name underneath. */
+.section.sales h2 {
+  text-align: center;
+  margin-inline: auto;
+  color: #fedecb;
+}
+
 .country-stats {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 0;
+  margin: 1.75rem 0 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem 1.25rem;
-}
-
-@media (min-width: 48rem) {
-  .country-stats {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem 1.5rem;
-  }
-}
-
-.country-stats li {
-  border-top: 2px solid currentColor;
-  padding-top: 0.6rem;
-}
-
-.country-stats .country {
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  gap: 1.6rem;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
 }
 
 .country-stats .value {
   display: block;
-  margin-top: 0.15rem;
-  font-size: 1.9rem;
-  line-height: 1.15;
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
-.section.has-photo .country-stats {
-  color: #fff;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
+.country-stats .country {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f6dca2;
 }
 
 .country-list {
@@ -1147,29 +1140,17 @@ address {
   }
 }
 
-/* --- Sales by country (numbers count up when scrolled into view) ---------- */
+/* --- Sales by country: the flourish is centered above the centered heading -- */
 
-.v-bold .country-stats li {
-  border-top-width: 3px;
-  padding-top: 0.75rem;
+.v-bold .sales h2::before {
+  margin-inline: auto;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
-.v-bold .country-stats .country {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: 0;
-}
-
-.v-bold .country-stats .value {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-}
-
-/* The flourish is white over a dark photo section. */
+/* The flourish is peach over a dark photo section, like the heading. */
 .v-bold .section.has-photo h2::before {
-  background: #fff;
+  background: #fedecb;
 }
 
 /* Title at the left: the darkening sits behind the title side instead. */

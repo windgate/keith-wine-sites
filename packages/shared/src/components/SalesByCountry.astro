@@ -18,7 +18,7 @@ const format = new Intl.NumberFormat('en-US');
 ---
 
 <section
-  class:list={['section', background && (isTile ? 'has-pattern' : 'has-photo')]}
+  class:list={['section', 'sales', background && (isTile ? 'has-pattern' : 'has-photo')]}
   id={id}
   style={background ? `--section-bg: url('${background}')` : undefined}
 >
@@ -29,10 +29,10 @@ const format = new Intl.NumberFormat('en-US');
         <ul class="country-stats" data-reveal data-countup>
           {withFigures.map((r) => (
             <li>
-              <span class="country">{r.country}</span>
               <span class="value" data-count={r.bottles}>
                 {format.format(r.bottles as number)}
               </span>
+              <span class="country">{r.country}</span>
             </li>
           ))}
         </ul>
@@ -58,7 +58,7 @@ const format = new Intl.NumberFormat('en-US');
 
       const run = (el: HTMLElement, delay: number) => {
         const target = Number(el.dataset.count);
-        const duration = 1800;
+        const duration = 2500;
         const start = performance.now() + delay;
         const tick = (now: number) => {
           const t = Math.min(1, Math.max(0, (now - start) / duration));
@@ -73,7 +73,7 @@ const format = new Intl.NumberFormat('en-US');
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          nums.forEach((n, i) => run(n, i * 120));
+          nums.forEach((n) => run(n, 0));
         },
         { threshold: 0.3 },
       );

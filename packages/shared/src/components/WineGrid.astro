@@ -36,8 +36,8 @@ const tintFor = (name: string, i: number) => {
   if (/ros[eé]/.test(n)) return '#f6d9d6';
   if (/cava|prosecco|brut|sparkling|champagne/.test(n)) return '#f1e6bd';
   if (/saperavi|qvevri/.test(n)) return '#e4c9d0';
-  if (/malbec|monastrell|primitivo|nero|cabernet|red/.test(n)) return '#ead3cf';
-  if (/chardonnay|white|blanc|albari|verdejo/.test(n)) return '#eee9c8';
+  if (/\bwhite\b|chardonnay|blanc|albari|verdejo/.test(n)) return '#eee9c8';
+  if (/malbec|monastrell|primitivo|nero|cabernet|\bred\b/.test(n)) return '#ead3cf';
   return fallback[i % fallback.length];
 };
 ---

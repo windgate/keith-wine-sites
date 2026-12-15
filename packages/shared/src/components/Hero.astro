@@ -22,7 +22,11 @@ const headingLines = heading.split(/\r?\n/);
       {
         logo ? (
           <h1 class="hero-logo">
-            <img src={logo} alt={headingLines.join(' ')} width="711" height="282" />
+            <span class="logo-art" style={`--logo: url(${logo})`}>
+              <img class="logo-a" src={logo} alt={headingLines.join(' ')} width="711" height="282" />
+              <img class="logo-b" src={logo} alt="" aria-hidden="true" width="711" height="282" />
+              <span class="logo-glint" aria-hidden="true" />
+            </span>
           </h1>
         ) : (
           <h1>{headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}</h1>

@@ -1179,30 +1179,40 @@ address {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
-/* Logo used in place of the hero title: sits at the top, in the open wall above the subjects. */
+/* Logo used in place of the hero title: on the right, a little below center,
+   in the open wall beside the subjects. */
 .hero.hero-has-logo .wrap {
-  justify-content: flex-start;
-  padding-top: clamp(2rem, 5vw, 4.5rem);
-  /* Not held to the page width, so on wide screens it stays at the left edge. */
+  justify-content: center;
+  align-items: flex-end;
+  /* Not held to the page width, so on wide screens it stays at the right edge. */
   width: 100%;
   max-width: none;
   margin-inline: 0;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
 }
 .hero h1.hero-logo {
-  margin: 0;
+  margin: 22vh 0 0;
   max-width: none;
   line-height: 0;
   text-shadow: none;
 }
 .hero h1.hero-logo img {
   display: block;
-  width: clamp(13rem, 19vw, 21rem);
+  width: clamp(13rem, 22vw, 22rem);
   height: auto;
-  filter: drop-shadow(0 1px 10px rgb(255 255 255 / 0.35));
+  /* The white lettering needs a soft dark halo to read on the light wall. */
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 14px rgb(0 0 0 / 0.35));
 }
 @media (max-width: 47.99rem) {
+  /* On phones the photo fills the screen, so the logo goes to the top right. */
+  .hero.hero-has-logo .wrap {
+    justify-content: flex-start;
+    padding-top: 2rem;
+  }
+  .hero h1.hero-logo {
+    margin-top: 0;
+  }
   .hero.hero-left h1.hero-logo img {
-    width: min(70vw, 17rem);
+    width: min(60vw, 15rem);
   }
 }

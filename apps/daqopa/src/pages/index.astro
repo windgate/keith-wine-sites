@@ -3,6 +3,7 @@ import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 import BaseLayout from '@keith/shared/layouts/BaseLayout.astro';
 import Nav from '@keith/shared/components/Nav.astro';
+import LogoIntro from '@keith/shared/components/LogoIntro.astro';
 import Hero from '@keith/shared/components/Hero.astro';
 import About from '@keith/shared/components/About.astro';
 import WineGrid from '@keith/shared/components/WineGrid.astro';
@@ -77,7 +78,9 @@ const aboutStats = [
     image={hero.image}
     imageCaption={hero.imageCaption}
     textAlign={hero.textAlign}
-  />
+  >
+    <LogoIntro slot="brand" logo="/images/brand/logo.png" />
+  </Hero>
   <About
     heading={about.heading}
     personName={about.personName}

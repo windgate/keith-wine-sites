@@ -1165,3 +1165,16 @@ address {
     background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 55%);
   }
 }
+
+/* Photo under a section heading (Contact) */
+.contact-photo {
+  margin: 0 0 1.5rem;
+  max-width: 300px;
+}
+.contact-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}

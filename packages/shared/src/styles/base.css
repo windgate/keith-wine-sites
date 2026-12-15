@@ -1196,12 +1196,92 @@ address {
   line-height: 0;
   text-shadow: none;
 }
-.hero h1.hero-logo img {
+.hero h1.hero-logo .logo-art {
+  position: relative;
   display: block;
   width: clamp(13rem, 22vw, 22rem);
-  height: auto;
   /* The white lettering needs a soft dark halo to read on the light wall. */
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 14px rgb(0 0 0 / 0.35));
+}
+.hero h1.hero-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Animation. The logo is one picture used twice: "elevens" (top part) and
+   "IMPORTS" (bottom part), so each can move on its own.
+   1. "elevens" fills in from the bottom like wine rising in a glass.
+   2. "IMPORTS" is then wiped in from the left.
+   3. A soft glint sweeps across the letters every few seconds. */
+.hero h1.hero-logo .logo-a {
+  clip-path: inset(0 0 41.1% 0);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q25 0 50 14 T100 14 T150 14 T200 14 V400 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--wave);
+  mask-image: var(--wave);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 50% 300%;
+  mask-size: 50% 300%;
+  animation: logo-pour 1.9s 0.2s cubic-bezier(0.3, 0.2, 0.3, 1) both;
+}
+.hero h1.hero-logo .logo-b {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(58.9% 0 0 0);
+  animation: logo-wipe 0.9s 2.1s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.hero h1.hero-logo .logo-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.85) 50%, transparent 58%) 160% 0 / 260% 100% no-repeat;
+  -webkit-mask: var(--logo) center / 100% 100% no-repeat;
+  mask: var(--logo) center / 100% 100% no-repeat;
+  animation: logo-glint 8s 3.4s ease-in-out infinite;
+}
+
+@keyframes logo-pour {
+  from {
+    -webkit-mask-position: 0 -70%;
+    mask-position: 0 -70%;
+  }
+  to {
+    -webkit-mask-position: 100% 12%;
+    mask-position: 100% 12%;
+  }
+}
+@keyframes logo-wipe {
+  from {
+    clip-path: inset(58.9% 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(58.9% 0 0 0);
+    opacity: 1;
+  }
+}
+@keyframes logo-glint {
+  0% {
+    background-position: 160% 0;
+  }
+  22%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+/* Still logo for visitors who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1.hero-logo .logo-a,
+  .hero h1.hero-logo .logo-b {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero h1.hero-logo .logo-glint {
+    display: none;
+  }
 }
 @media (max-width: 47.99rem) {
   /* On phones the photo fills the screen, so the logo goes to the top right. */
@@ -1212,7 +1292,7 @@ address {
   .hero h1.hero-logo {
     margin-top: 0;
   }
-  .hero.hero-left h1.hero-logo img {
+  .hero.hero-left h1.hero-logo .logo-art {
     width: min(60vw, 15rem);
   }
 }

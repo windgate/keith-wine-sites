@@ -21,6 +21,9 @@ interface Props {
   formName: string;
   /** 'band' = quote on a full-width colored band above this section. */
   quoteStyle?: 'inline' | 'band';
+  /** Optional picture shown right under the heading. */
+  image?: string | null;
+  imageAlt?: string;
 }
 
 const {
@@ -34,6 +37,8 @@ const {
   quoteAuthor,
   formName,
   quoteStyle = 'inline',
+  image,
+  imageAlt = '',
 } = Astro.props;
 
 // Phone numbers and email addresses are stored scrambled (base64) in the page
@@ -56,6 +61,13 @@ const telHref = (value: string) => `tel:+${value.replace(/\D/g, '')}`;
 <section class="section" id={id}>
   <div class="wrap">
     <h2>{heading}</h2>
+    {
+      image && (
+        <figure class="contact-photo" data-reveal>
+          <img src={image} alt={imageAlt} width="300" height="300" loading="lazy" decoding="async" />
+        </figure>
+      )
+    }
     {intro && <p class="intro">{intro}</p>}
     <div class="contact-layout">
       <div>

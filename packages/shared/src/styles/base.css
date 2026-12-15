@@ -1296,3 +1296,8 @@ address {
     width: min(60vw, 15rem);
   }
 }
+
+/* A brand mark above the hero headline needs less top and bottom padding. */
+.hero.hero-has-brand .wrap {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}

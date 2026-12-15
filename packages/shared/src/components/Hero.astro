@@ -15,10 +15,11 @@ const { heading, tagline, image, imageCaption, textAlign, logo } = Astro.props;
 const headingLines = heading.split(/\r?\n/);
 ---
 
-<section class:list={['hero', { 'hero-left': textAlign === 'left', 'hero-has-logo': !!logo }]} id="top">
+<section class:list={['hero', { 'hero-left': textAlign === 'left', 'hero-has-logo': !!logo, 'hero-has-brand': Astro.slots.has('brand') }]} id="top">
   <figure>
     {image && <img class="hero-image" src={image} alt="" />}
     <div class="wrap">
+      <slot name="brand" />
       {
         logo ? (
           <h1 class="hero-logo">

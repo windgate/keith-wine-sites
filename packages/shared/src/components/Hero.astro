@@ -6,20 +6,28 @@ interface Props {
   imageCaption?: string | null;
   /** Where the title sits: centered (default) or at the left, clear of a subject in the middle of the photo. */
   textAlign?: 'center' | 'left' | null;
+  /** Optional logo shown in place of the heading text (the heading stays as its alt text). */
+  logo?: string | null;
 }
 
-const { heading, tagline, image, imageCaption, textAlign } = Astro.props;
+const { heading, tagline, image, imageCaption, textAlign, logo } = Astro.props;
 // A new line in the heading is shown as a line break.
 const headingLines = heading.split(/\r?\n/);
 ---
 
-<section class:list={['hero', { 'hero-left': textAlign === 'left' }]} id="top">
+<section class:list={['hero', { 'hero-left': textAlign === 'left', 'hero-has-logo': !!logo }]} id="top">
   <figure>
     {image && <img class="hero-image" src={image} alt="" />}
     <div class="wrap">
-      <h1>
-        {headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}
-      </h1>
+      {
+        logo ? (
+          <h1 class="hero-logo">
+            <img src={logo} alt={headingLines.join(' ')} width="711" height="282" />
+          </h1>
+        ) : (
+          <h1>{headingLines.map((line, i) => (i === 0 ? line : [<br />, line]))}</h1>
+        )
+      }
       {tagline && <p>{tagline}</p>}
     </div>
     {imageCaption && <figcaption>{imageCaption}</figcaption>}

@@ -24,6 +24,10 @@ interface Props {
   /** Optional picture shown right under the heading. */
   image?: string | null;
   imageAlt?: string;
+  /** The picture's own size in pixels (used to reserve space), and the widest it is shown. */
+  imageWidth?: number;
+  imageHeight?: number;
+  imageMaxWidth?: number;
 }
 
 const {
@@ -39,6 +43,9 @@ const {
   quoteStyle = 'inline',
   image,
   imageAlt = '',
+  imageWidth = 300,
+  imageHeight = 300,
+  imageMaxWidth = 300,
 } = Astro.props;
 
 // Phone numbers and email addresses are stored scrambled (base64) in the page
@@ -63,8 +70,8 @@ const telHref = (value: string) => `tel:+${value.replace(/\D/g, '')}`;
     <h2>{heading}</h2>
     {
       image && (
-        <figure class="contact-photo" data-reveal>
-          <img src={image} alt={imageAlt} width="300" height="300" loading="lazy" decoding="async" />
+        <figure class="contact-photo" data-reveal style={`--contact-photo-w: ${imageMaxWidth}px`}>
+          <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} loading="lazy" decoding="async" />
         </figure>
       )
     }

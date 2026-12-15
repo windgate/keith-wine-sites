@@ -1169,7 +1169,7 @@ address {
 /* Photo under a section heading (Contact) */
 .contact-photo {
   margin: 0 0 1.5rem;
-  max-width: 300px;
+  max-width: var(--contact-photo-w, 300px);
 }
 .contact-photo img {
   display: block;

@@ -1191,7 +1191,9 @@ address {
   padding: 0 clamp(1.25rem, 6vw, 6rem);
 }
 .hero h1.hero-logo {
-  margin: 22vh 0 0;
+  /* The block is centered, so each 2vh of top margin moves the logo down 1vh:
+     62vh puts it 20% of the screen height lower than the earlier 22vh. */
+  margin: 62vh 0 0;
   max-width: none;
   line-height: 0;
   text-shadow: none;
@@ -1199,7 +1201,7 @@ address {
 .hero h1.hero-logo .logo-art {
   position: relative;
   display: block;
-  width: clamp(13rem, 22vw, 22rem);
+  width: clamp(11.05rem, 18.7vw, 18.7rem);
   /* The white lettering needs a soft dark halo to read on the light wall. */
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 14px rgb(0 0 0 / 0.35));
 }
@@ -1293,7 +1295,7 @@ address {
     margin-top: 0;
   }
   .hero.hero-left h1.hero-logo .logo-art {
-    width: min(60vw, 15rem);
+    width: min(51vw, 12.75rem);
   }
 }
 

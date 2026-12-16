@@ -1297,7 +1297,11 @@ address {
   }
 }
 
-/* A brand mark above the hero headline needs less top and bottom padding. */
+/* A brand mark above the hero headline. Its distance from the top is fixed (about 65% of
+   the screen height, less the space the content itself takes) instead of centred, so it
+   doesn't shift when the headline's web font finishes loading and the headline re-wraps. */
 .hero.hero-has-brand .wrap {
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  justify-content: flex-start;
+  padding-top: max(2rem, calc(65svh - 303px));
+  padding-bottom: clamp(1rem, 3vw, 2rem);
 }

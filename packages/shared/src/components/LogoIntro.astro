@@ -40,7 +40,8 @@ const { logo } = Astro.props;
   .logo-intro {
     position: relative;
     width: fit-content;
-    margin: 0 auto 1.25rem;
+    /* The extra 50px of bottom margin keeps the headline where it was while the logo moves up. */
+    margin: 0 auto calc(1.25rem + 50px);
   }
 
   /* The logo sits on a light plate so the red lettering reads over the photo. */
@@ -102,13 +103,12 @@ const { logo } = Astro.props;
   }
 
   @keyframes glass-in {
+    /* Fade only: no scaling, so the glass never moves from where it ends up. */
     from {
       opacity: 0;
-      scale: 0.85;
     }
     to {
       opacity: 1;
-      scale: 1;
     }
   }
   @keyframes wine-rise {

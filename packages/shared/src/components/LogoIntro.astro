@@ -40,13 +40,12 @@ const { logo } = Astro.props;
   .logo-intro {
     position: relative;
     width: fit-content;
-    /* The extra 50px of bottom margin keeps the headline where it was while the logo moves up. */
-    margin: 0 auto calc(1.25rem + 50px);
+    margin: 0 auto 1.25rem;
   }
 
   /* The logo sits on a light plate so the red lettering reads over the photo. */
   .plate {
-    padding: 0.6rem 1.2rem;
+    padding: 0.54rem 1.08rem;
     background: rgb(250 246 240 / 0.94);
     border-radius: 10px;
     box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
@@ -54,7 +53,7 @@ const { logo } = Astro.props;
   }
   .plate img {
     display: block;
-    width: clamp(9.35rem, 17vw, 13.6rem);
+    width: clamp(8.4rem, 15.3vw, 12.25rem);
     height: auto;
   }
 
